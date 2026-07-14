@@ -2,136 +2,37 @@
 
 A curated collection of essential, powerful, and fun CLI commands for macOS. Built for developers, power users, and anyone looking to control their Mac directly from the Terminal.
 
+This repository is organized into targeted categories to help you quickly find the exact commands you need.
+
 ---
 
-## 🛠️ 1. App Removal & Deep Clean
-Commands used to completely wipe applications, lingering configs, and hidden caches.
+## 📂 Navigation by Category
 
-| Command | Action |
+Explore detailed cheatsheets for each specific domain:
+
+| Category | Description |
 | :--- | :--- |
-| `rm -f <file>` | Force delete a specific file without asking for confirmation. |
-| `rm -rf <folder>` | Recursively and forcefully delete a directory and all its contents. |
-| `rm -rf ~/.cache/` | Wipe local application user caches. |
-| `ls -la ~ \| grep <name>` | Search your hidden home directories for specific leftover app folders. |
-
----
-
-## 💻 2. System Control & Power Management
-Take direct control over your Mac's hardware states, display, and power options.
-
-```bash
-# Prevent your Mac from sleeping for 1 hour (3600 seconds)
-caffeinate -u -t 3600
-
-# Force the display to go to sleep and lock instantly
-pmset displaysleepnow
-
-# Restart the macOS graphical interface (Finder)
-killall Finder
-
-# Clear the system clipboard data instantly
-pbcopy < /dev/null
-```
-
----
-
-## 📂 3. Navigation & File Magic
-Quick tricks to jump around your filesystem and bridge the terminal with the macOS GUI.
-
-```bash
-# Open your current terminal directory directly in a Finder window
-open .
-
-# Open any website in your default web browser
-open https://github.com
-
-# Open a specific app by its desktop name
-open -a Safari
-
-# Copy the contents of a text file directly to your Mac clipboard
-pbcopy < file.txt
-
-# Paste whatever is on your Mac clipboard directly into a new text file
-pbpaste > newfile.txt
-```
-
----
-
-## 📊 4. System Stats & Disk Auditing
-Find what is eating your storage and monitor your system performance in real-time.
-
-```bash
-# View a live-updating monitor of CPU and RAM usage (Press 'q' to exit)
-top -o cpu
-
-# Show the 10 largest folders in your home directory (including hidden ones)
-du -sh ~/* ~/.* 2>/dev/null | sort -rh | head -n 10
-
-# Show available disk space across all connected drives
-df -h
-
-# Check total disk space consumed by your global Homebrew files
-du -sh \$(brew --prefix)
-```
-
----
-
-## 📦 5. Package Manager Diagnostics (Homebrew & NPM)
-Audit and check sizes of tools installed via the command line.
-
-```bash
-# List all installed Homebrew packages alongside their exact disk size
-brew list --formula | xargs -n1 -I {} sh -c 'echo -n "{}: "; du -sh \$(brew --prefix)/Cellar/{} 2>/dev/null'
-
-# List all globally installed Node (NPM) packages
-npm list -g --depth=0
-
-# Check total disk size of your global node_modules directory
-du -sh \$(npm config get prefix)/lib/node_modules
-```
-
----
-
-## 🎨 6. Text Formatting & Fun Tricks
-Make your terminal speak, format outputs, or create stylized visual banners.
-
-```bash
-# Make your Mac speak text out loud using the default system voice
-say "System override complete."
-
-# Make your Mac speak using a specific high-quality system voice
-say -v Novelty "Hello Charz"
-
-# Print text inside a bold, bright blue background block banner
-printf "\e[1;44;37m  TRITON  \e[0m\n"
-
-# Download a file or image directly from the web into your current folder
-curl -O https://google.com
-```
-
----
-
-## ⚡ 7. Profile & Shell Environment (`.zshrc`)
-Manage paths and reload your terminal configurations.
-
-```bash
-# Open your Zsh profile setup file inside the terminal text editor
-nano ~/.zshrc
-
-# Force reload your profile changes without closing the terminal window
-source ~/.zshrc
-
-# Print your entire environment path variable to check for broken entries
-echo \$PATH
-```
+| [🧹 1. App Removal & Deep Clean](./categories/app_removal_clean.md) | Completely wipe applications, lingering configs, and hidden caches. |
+| [💻 2. System Control & Power Management](./categories/system_control_power.md) | Take direct control over your Mac's hardware states, display, and power options. |
+| [📂 3. Navigation & File Magic](./categories/navigation_file_magic.md) | Quick tricks to jump around your filesystem and bridge terminal with the macOS GUI. |
+| [📊 4. System Stats & Disk Auditing](./categories/stats_disk_auditing.md) | Find what is eating your storage and monitor your system performance in real-time. |
+| [📦 5. Package Manager Diagnostics](./categories/package_managers.md) | Audit and check sizes of tools installed via Homebrew or NPM. |
+| [🎨 6. Text Formatting & Fun Tricks](./categories/text_formatting_fun.md) | Make your Mac speak, style visual banners, and access hidden terminal easter eggs. |
+| [⚡ 7. Profile & Shell Environment (`.zshrc`)](./categories/profile_shell_env.md) | Manage configurations, reload profiles, and set custom aliases. |
+| [🌐 8. Network Diagnostics & Configuration](./categories/network_diagnostics.md) | Troubleshoot internet connectivity, check local IPs, and flush DNS cache. |
+| [🛠️ 9. macOS System Defaults & Customization](./categories/system_defaults_customization.md) | Adjust hidden system configurations, modify Dock behavior, and tweak screenshots. |
+| [🔑 10. Developer Tools & SSH Configuration](./categories/developer_tools_ssh.md) | Xcode command-line tools setup, SSH key generation, and background process auditing. |
 
 ---
 
 ## 💡 Quick Tips for Nano Editor
-When editing your configuration profiles using `nano ~/.zshrc`:
+When editing your configuration profiles (e.g. `nano ~/.zshrc`) inside the terminal:
 * **Move Cursor**: Use your keyboard arrow keys.
 * **Delete Entire Line**: Press `Ctrl + K`.
 * **Save Changes**: Press `Ctrl + O` then hit `Enter`.
 * **Exit Editor**: Press `Ctrl + X`.
 
 ---
+
+## 🤝 Contributing
+Have a powerful macOS terminal command you use daily? Open a Pull Request and add it to its corresponding file under the `categories/` folder!
